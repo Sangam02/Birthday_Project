@@ -3,7 +3,20 @@ const CFG={
   name:'Varshuu', from:'Gum',
   reasons:['Your laugh makes any room brighter 💗','You remember the little things 😊','You believed in me before I did 🥹','You make ordinary days feel special 😊','The world is kinder with you in it 🥹'],
   // add img:'data:image/jpeg;base64,...' to use a real photo
-  memories:[{c:'Where it began',e:'sunrise'},{c:'That one road trip',e:'car'},{c:'Best food ever',e:'bowl'},{c:'Us being silly',e:'smile'},{c:'Still my favourite',e:'heart'}],
+  memories:[
+    {c:'Where it began',e:'sunrise',img:'images/memory-1.jpg'},
+    {c:'That cute smile',e:'smile',img:'images/memory-2.jpg'},
+    {c:'A little clip of us',e:'smile',vid:'videos/memory-1.mp4'},
+    {c:'Our storybook world',e:'heart',img:'images/memory-3.jpg'},
+    {c:'Adventures together',e:'car',img:'images/memory-4.jpg'},
+    {c:'Close to you',e:'heart',img:'images/memory-5.jpg'},
+    {c:'Another sweet moment',e:'heart',vid:'videos/memory-2.mp4'},
+    {c:'Night under the lights',e:'sunrise',img:'images/memory-6.jpg'},
+    {c:'That one road trip',e:'car',img:'images/memory-7.jpg'},
+    {c:'You in purple',e:'heart',img:'images/memory-8.jpg'},
+    {c:'Dinner for two',e:'bowl',img:'images/memory-9.jpg'},
+    {c:'Still my favourite',e:'smile',img:'images/memory-10.jpg'}
+  ],
   letter:`Every year, I try to find the perfect words to express what you mean to me, and every year I realize that no words could ever be enough. So this time, I just want to speak from my heart.
 
 You are my only one, my favorite person, my greatest blessing, and the most beautiful part of my life. Out of everyone in this world, you are the one my heart searches for first, the one I want to share every little moment with, and the one I wish to hold close no matter how far apart we are.
@@ -41,7 +54,8 @@ Forever yours. ❤️`,
 
 मैं तुमसे उससे कहीं ज़्यादा प्यार करता हूँ जितना शब्द कभी कह पाएँ, कल से ज़्यादा, और हर आने वाले कल के साथ थोड़ा और।
 
-हमेशा सिर्फ़ तुम्हारा। ❤️`
+हमेशा सिर्फ़ तुम्हारा। ❤️`,
+  coupons:['One dinner of your choice','A whole day of my full attention','A long drive with your playlist','A hug whenever you need one']
 };
 // ======================
 const PRISTINE=document.getElementById('app').outerHTML;
@@ -141,9 +155,9 @@ const mid=()=>[innerWidth/2,innerHeight/2];
 let cur=0,T=[],rain=0,treeOn=0;
 const later=(f,ms)=>T.push(setTimeout(f,ms));
 function go(n){
-  stopMic();T.forEach(clearTimeout);T=[];clearInterval(rain);treeOn=0;cur=n;const ed=$('#ed');if(ed)ed.hidden=!!window.LOCKED||n===7||n===9;
+  stopMic();T.forEach(clearTimeout);T=[];clearInterval(rain);treeOn=0;cur=n;const ed=$('#ed');if(ed)ed.hidden=true;
   $$('.scr').forEach((s,i)=>s.classList.toggle('on',i===n));
-  [e0,e1,e2,e3,null,e5,e6,null,e8][n]?.();SND.scene(n);
+  [e0,e1,e2,e3,null,e5,e6,null,e8,null,e10][n]?.();SND.scene(n);
 }
 function e1(){
   $('#t1').hidden=true;$('#b1').hidden=true;
@@ -181,7 +195,7 @@ $('#b5').onclick=function(){
   if(this.dataset.done)return go(8);
   this.dataset.done=1;this.hidden=true;$('#env').classList.add('open');SND.play('envelope');
   later(()=>{$('#env').classList.add('gone');later(()=>{$('#env').hidden=true},700);
-    $('#paper').hidden=false;SND.music('romantic');write(this)},900);
+    $('#paper').hidden=false;SND.music('letter');write(this)},900);
 };
 const SPEED=26; // milliseconds per letter: bigger = slower writing
 let LANG='en';const W={};
@@ -265,14 +279,34 @@ CFG.reasons.slice(0,5).forEach((r,i)=>{
 // memories
 CFG.memories.forEach((m,i)=>{
   const d=document.createElement('div');d.className='pol';
-  const bg=m.img?`background-image:url(${m.img})`:`background:linear-gradient(${140+i*30}deg,${bc[i%5]}55,#3a1a4d)`;
-  d.innerHTML=`<div class="ph" style="${bg}">${m.img?'':(ICON[m.e]||ICON.heart)}</div><span></span>`;d.querySelector('span').textContent=m.c;$('#car').append(d)});
+  if(m.vid){
+    d.classList.add('is-vid');
+    d.innerHTML=`<div class="ph has-img has-vid"><video src="${m.vid}" playsinline muted loop preload="auto"></video></div><span></span>`;
+  }else if(m.img){
+    d.innerHTML=`<div class="ph has-img"><img src="${m.img}" alt=""></div><span></span>`;
+  }else{
+    const bg=`background:linear-gradient(${140+i*30}deg,${bc[i%5]}55,#3a1a4d)`;
+    d.innerHTML=`<div class="ph" style="${bg}">${ICON[m.e]||ICON.heart}</div><span></span>`;
+  }
+  d.querySelector('span').textContent=m.c;$('#car').append(d)});
 
+}
+function syncMemoryVideos(){
+  const car=$('#car');if(!car)return;
+  const mid=car.scrollLeft+car.clientWidth/2;
+  $$('#car .pol').forEach(pol=>{
+    const v=pol.querySelector('video');if(!v)return;
+    const r=pol.getBoundingClientRect(),c=car.getBoundingClientRect();
+    const center=pol.offsetLeft+pol.offsetWidth/2;
+    const on=Math.abs(center-mid)<pol.offsetWidth*.55;
+    if(on){v.muted=true;v.play().catch(()=>{})}else{v.pause()}
+  });
 }
 render();
 
 const NEXT_URL='audio/next.mp3'; // was embedded base64
 const SONG_URL='audio/song.mp3'; // was embedded base64
+const LOVE_URL='audio/memory-letter.mp3'; // memory lane + letter background
 const PLAYLIST=[ // local files in audio/ — streamed only when she taps one
   {t:'Achha Ji Main Haari Chalo',a:'Mohd. Rafi & Asha Bhosle · vocals only',d:154,u:'audio/achha-ji.mp3'},
   {t:'Suno Na Suno Na',a:'Chalte Chalte · vocals only',d:249,u:'audio/suno-na.mp3'},
@@ -302,10 +336,13 @@ const SND=(()=>{
     send.connect(dl);dl.connect(lp);lp.connect(fb);fb.connect(dl);dl.connect(wet);wet.connect(master);
     bus.connect(send);fxr=ctx.createGain();fxr.connect(fx);fxr.connect(send);
     nbuf=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=nbuf.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;
-    decodeNext();decodeSong();
+    decodeNext();decodeSong();decodeLove();
   }
   let songBuf=null,songSrc=null,songG=null,songState=(SONG_URL||(typeof SONG_B64!=='undefined'&&SONG_B64))?'pending':'fail';
-  const LV={light:.42,memory:.38,romantic:.3,party:.45}; // song volume per scene
+  let loveBuf=null,loveSrc=null,loveG=null,loveState=(LOVE_URL||(typeof LOVE_B64!=='undefined'&&LOVE_B64))?'pending':'fail';
+  let bed=''; // 'main' | 'love'
+  const LV={light:.42,memory:.4,letter:.36,romantic:.3,party:.45}; // song volume per scene
+  const isLove=n=>n==='memory'||n==='letter';
   function bytesFromB64(b64){const bin=atob(b64),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);return u.buffer}
   function loadAudioBytes(url,b64){
     if(b64)return Promise.resolve(bytesFromB64(b64));
@@ -319,8 +356,14 @@ const SND=(()=>{
   function decodeSong(){
     if(!SONG_URL&&!(typeof SONG_B64!=='undefined'&&SONG_B64)){songState='fail';return}
     loadAudioBytes(SONG_URL,typeof SONG_B64!=='undefined'?SONG_B64:'').then(buf=>{
-      ctx.decodeAudioData(buf,b=>{songBuf=b;songState='ok';if(track)startTrack(track)},()=>{songState='fail';if(track)startTrack(track)});
-    }).catch(()=>{songState='fail';if(track)startTrack(track)});
+      ctx.decodeAudioData(buf,b=>{songBuf=b;songState='ok';if(track&&!isLove(track))startTrack(track)},()=>{songState='fail';if(track&&!isLove(track))startTrack(track)});
+    }).catch(()=>{songState='fail';if(track&&!isLove(track))startTrack(track)});
+  }
+  function decodeLove(){
+    if(!LOVE_URL&&!(typeof LOVE_B64!=='undefined'&&LOVE_B64)){loveState='fail';return}
+    loadAudioBytes(LOVE_URL,typeof LOVE_B64!=='undefined'?LOVE_B64:'').then(buf=>{
+      ctx.decodeAudioData(buf.slice(0),b=>{loveBuf=b;loveState='ok';if(track&&isLove(track))startTrack(track)},()=>{loveState='fail';if(track&&isLove(track))startTrack(track)});
+    }).catch(()=>{loveState='fail';if(track&&isLove(track))startTrack(track)});
   }
   let nextBuf=null,nextRev=null;
   function decodeNext(){
@@ -349,13 +392,25 @@ const SND=(()=>{
   }
   function startTrack(name){
     track=name;
+    const love=isLove(name),vol=LV[name]||.4;
+    if(love){
+      if(loveState==='pending')return;
+      if(loveState==='ok'){
+        if(!loveSrc){loveSrc=ctx.createBufferSource();loveSrc.buffer=loveBuf;loveSrc.loop=true;loveG=ctx.createGain();loveG.gain.value=0;loveSrc.connect(loveG);loveG.connect(master);loveSrc.start(0)}
+        if(songG)songG.gain.setTargetAtTime(0,ctx.currentTime,.55);
+        loveG.gain.setTargetAtTime(vol,ctx.currentTime,.55);bed='love';return;
+      }
+      // love track missing — fall through to main bed
+    }
     if(songState==='ok'){
       if(!songSrc){songSrc=ctx.createBufferSource();songSrc.buffer=songBuf;songSrc.loop=true;songSrc.loopStart=2.7;songSrc.loopEnd=Math.min(81.2,songBuf.duration);songG=ctx.createGain();songG.gain.value=0;songSrc.connect(songG);songG.connect(master);songSrc.start(0,2.7)}
-      songG.gain.setTargetAtTime(LV[name]||.4,ctx.currentTime,.7);return;
+      if(loveG)loveG.gain.setTargetAtTime(0,ctx.currentTime,.55);
+      songG.gain.setTargetAtTime(vol,ctx.currentTime,.55);bed='main';return;
     }
     if(songState==='pending')return; // still decoding: it starts the moment it is ready
+    if(loveG)loveG.gain.setTargetAtTime(0,ctx.currentTime,.4);
     const old=tg;if(old){old.gain.setTargetAtTime(0,ctx.currentTime,.3);setTimeout(()=>old.disconnect(),2500)}
-    track=name;tg=ctx.createGain();tg.gain.value=0;tg.connect(bus);tg.gain.setTargetAtTime(1,ctx.currentTime,.4);
+    track=name;tg=ctx.createGain();tg.gain.value=0;tg.connect(bus);tg.gain.setTargetAtTime(1,ctx.currentTime,.4);bed='synth';
     step=0;nextT=ctx.currentTime+.15;if(!timer)timer=setInterval(sched,80);
   }
   const S={
@@ -385,7 +440,11 @@ const SND=(()=>{
   // ----- playlist player: streams one song at a time; the main song steps back while it plays -----
   const P={i:-1,el:null,loading:false,playing:false,err:-1,on:null};
   const emit=()=>P.on&&P.on({i:P.i,playing:P.playing,loading:P.loading,err:P.err});
-  function duck(on){if(songG)songG.gain.setTargetAtTime(on?.03:(LV[track]||.4),ctx.currentTime,.4)}
+  function duck(on){
+    const vol=on?.03:(LV[track]||.4);
+    if(bed==='love'&&loveG)loveG.gain.setTargetAtTime(vol,ctx.currentTime,.4);
+    else if(songG)songG.gain.setTargetAtTime(vol,ctx.currentTime,.4);
+  }
   function pel(){
     if(P.el)return P.el;
     const a=new Audio();a.preload='none';a.muted=muted;
@@ -418,9 +477,9 @@ const SND=(()=>{
     music(n){want=n;if(ctx&&n!==track)startTrack(n)},
     scene(n){
       if(n!==8)api.pl.stop();
-      if(n<=3)api.music('light');
-      else if(n===4){api.music('memory')}
-      else if(n===8)api.music('romantic');
+      if(n<=3)api.music('light');                 // main birthday song
+      else if(n===4||n===5)api.music(n===4?'memory':'letter'); // Gulab Be love song
+      else if(n===8||n===10)api.music('light');   // songs / gifts → main song
       else if(n===6){api.music('party');api.play('fanfare')}
     },
     mute(m){muted=m;if(P.el)P.el.muted=m;if(master)master.gain.setTargetAtTime(m?0:1,ctx.currentTime,.05)},
@@ -534,7 +593,19 @@ SND.pl.on=st=>{
 };
 (function tick(){const st=SND.pl.state();if(st.i>=0){const d=st.dur||PLAYLIST[st.i].d;$('#fill').style.width=Math.min(100,st.pos/d*100)+'%';$('#tm').textContent=fmt(st.pos)+' / '+fmt(d)}requestAnimationFrame(tick)})();
 $('#bar').onclick=e=>{const r=e.currentTarget.getBoundingClientRect();SND.pl.seek((e.clientX-r.left)/r.width)};
-$('#b8').onclick=()=>go(6);
+function renderCoupons(){
+  const box=$('#cp');if(!box)return;box.innerHTML='';
+  (CFG.coupons||[]).forEach((t,i)=>{
+    const b=document.createElement('button');b.className='coupon';b.style.setProperty('--c',SC[i%6]);
+    b.innerHTML='<span class="ci">'+ICON.gift+'</span><span class="ct"><small>COUPON NO.'+(i+1)+'</small><strong></strong></span><span class="stamp">Redeemed</span>';
+    b.querySelector('strong').textContent=t;
+    b.onclick=()=>{if(b.classList.contains('used'))return;b.classList.add('used');const q=b.getBoundingClientRect();burst(q.left+q.width/2,q.top+q.height/2,50);SND.play('sparkle')};
+    box.append(b);
+  });
+}
+function e10(){renderCoupons()}
+$('#b8').onclick=()=>go(10);
+$('#b10').onclick=()=>go(6);
 $('#b9').onclick=function(){ // the tap unlocks sound; wait until the song is ready, then start
   this.disabled=true;this.textContent='Loading…';
   const t0=performance.now();
@@ -542,12 +613,16 @@ $('#b9').onclick=function(){ // the tap unlocks sound; wait until the song is re
 };
 renderPL();
 let lastI=-1;
-$('#car').addEventListener('scroll',()=>{const c=$('#car'),w=c.firstElementChild?c.firstElementChild.offsetWidth+16:1,i=Math.round(c.scrollLeft/w);if(i!==lastI){if(lastI>=0)SND.play('shutter');lastI=i}},{passive:true});
+$('#car').addEventListener('scroll',()=>{const c=$('#car'),w=c.firstElementChild?c.firstElementChild.offsetWidth+16:1,i=Math.round(c.scrollLeft/w);if(i!==lastI){if(lastI>=0)SND.play('shutter');lastI=i}syncMemoryVideos()},{passive:true});
+// play the centered memory video when she reaches this screen
+const _go=go;go=function(n){_go(n);if(n===4)later(syncMemoryVideos,400)};
 
 // ===== Builder =====
-const PH=[],EM=['sunrise','car','bowl','smile','heart'];
-$('#fm').innerHTML='<label>Her name</label><input id="fN"><label>Your name</label><input id="fF"><label>5 balloon reasons (emoji welcome)</label>'+'<input class="fr" maxlength="70">'.repeat(5)+'<label>Memories: caption + photo (photo optional)</label>'+'<div class="mr"><input class="fc" maxlength="30" placeholder="Caption"><input class="fp" type="file" accept="image/*"></div>'.repeat(5)+'<label>Letter (skip the “Dear…” line, it’s added for you)</label><textarea id="fL" rows="9"></textarea><label>Letter in Hindi (optional, adds the हिंदी switch)</label><textarea id="fH" rows="9"></textarea>';
+const PH=[],EM=['sunrise','smile','heart','car','heart','sunrise','car','heart','bowl','smile'];
+const MEM_N=Math.max(CFG.memories.length,10);
+$('#fm').innerHTML='<label>Her name</label><input id="fN"><label>Your name</label><input id="fF"><label>5 balloon reasons (emoji welcome)</label>'+'<input class="fr" maxlength="70">'.repeat(5)+'<label>Memories: caption + photo (photo optional)</label>'+'<div class="mr"><input class="fc" maxlength="30" placeholder="Caption"><input class="fp" type="file" accept="image/*"></div>'.repeat(MEM_N)+'<label>Letter (skip the “Dear…” line, it’s added for you)</label><textarea id="fL" rows="9"></textarea><label>Letter in Hindi (optional, adds the हिंदी switch)</label><textarea id="fH" rows="9"></textarea><label>Coupons, one per line</label><textarea id="fC" rows="5"></textarea>';
 $('#fN').value=CFG.name;$('#fF').value=CFG.from;$('#fL').value=CFG.letter;$('#fH').value=CFG.letterHi||'';
+$('#fC').value=(CFG.coupons||[]).join('\n');
 $$('.fr').forEach((e,i)=>e.value=CFG.reasons[i]||'');
 $$('.fc').forEach((e,i)=>{const m=CFG.memories[i];e.value=m?m.c:'';if(m&&m.img)PH[i]=m.img});
 $$('.fp').forEach((f,i)=>f.onchange=()=>{const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const s=Math.min(1,720/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);PH[i]=c.toDataURL('image/jpeg',.82)};im.src=r.result};if(f.files[0])r.readAsDataURL(f.files[0])});
@@ -557,10 +632,11 @@ function apply(){
   if(!CFG.reasons.length)CFG.reasons=['You are my favourite person 💗'];
   CFG.memories=$$('.fc').map((e,i)=>({c:e.value.trim(),e:EM[i],img:PH[i]})).filter(m=>m.c||m.img);
   CFG.letter=$('#fL').value.trim();CFG.letterHi=$('#fH').value.trim();
+  CFG.coupons=$('#fC').value.split('\n').map(s=>s.trim()).filter(Boolean);
   $$('[data-n]').forEach(e=>e.textContent=CFG.name);
   $('[data-from]').textContent='Made by '+CFG.from+', just for you';
   $('[data-from2]').textContent='With love, '+CFG.from;
-  render();
+  render();renderCoupons();
   $('#lg').hidden=!CFG.letterHi;if(!CFG.letterHi)LANG='en';setLang(LANG);
   setupPWA();
 }

@@ -49,7 +49,25 @@ p{margin:0;color:var(--mute)}
 .car::-webkit-scrollbar{display:none}
 .pol{flex:0 0 72%;scroll-snap-align:center;background:#fff;color:#3a2a2a;padding:12px 12px 16px;border-radius:6px;box-shadow:0 12px 30px #0006;transform:rotate(-2deg)}
 .pol:nth-child(even){transform:rotate(2deg)}
-.ph{height:250px;border-radius:3px;display:grid;place-items:center;font-size:64px;background-size:cover;background-position:center}
+.ph{height:250px;border-radius:3px;display:grid;place-items:center;font-size:64px;background-size:cover;background-position:center;overflow:hidden}
+.ph.has-img{padding:0}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+/* WhatsApp clips are usually portrait — taller card + contain so the full video shows */
+.pol.is-vid{flex:0 0 min(86%,340px)}
+.pol.is-vid .ph.has-vid{
+  height:auto;
+  aspect-ratio:9/16;
+  max-height:min(58vh,420px);
+  width:100%;
+  background:#120818;
+}
+.ph.has-vid video{
+  width:100%;
+  height:100%;
+  object-fit:contain;
+  display:block;
+  background:#120818;
+}
 .pol span{display:block;margin-top:10px;font:700 22px Caveat,cursive}
 /* letter */
 .env{position:relative;width:250px;height:165px;background:#d99a4e;border-radius:6px;box-shadow:0 14px 30px #0006;transition:transform .8s,opacity .8s}
@@ -87,7 +105,16 @@ p{margin:0;color:var(--mute)}
 .ic{width:1.1em;height:1.1em;vertical-align:-.2em;flex:none}
 .card .g .ic{width:42px;height:42px;color:var(--gold)}
 #s9 .gift .ic{width:76px;height:76px;color:#ff9a6b;stroke-width:1.5}
-#s8 h2 .ic{width:26px;height:26px;color:#ff8fa3;vertical-align:-3px}
+#s8 h2 .ic,#s10 h2 .ic{width:26px;height:26px;color:#ff8fa3;vertical-align:-3px}
+#s10{justify-content:center;padding:16px;gap:12px}
+.coupon{position:relative;overflow:hidden;width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:13px 16px;border:1px dashed var(--c);border-radius:14px;background:linear-gradient(90deg,#ffffff12,#ffffff06);color:var(--ink);font:inherit;cursor:pointer}
+.coupon .ci .ic{width:26px;height:26px;color:var(--c)}
+.coupon .ct{flex:1;min-width:0;display:grid;line-height:1.3;transition:opacity .3s}
+.coupon small{font-size:10px;letter-spacing:.06em;color:var(--c)}
+.coupon strong{font-size:14px}
+.coupon .stamp{position:absolute;right:12px;top:50%;transform:translateY(-50%) rotate(-12deg) scale(2);opacity:0;border:2px solid var(--c);color:var(--c);padding:2px 8px;border-radius:6px;font-weight:700;font-size:11px;letter-spacing:.08em;text-transform:uppercase;transition:all .35s cubic-bezier(.3,1.6,.5,1);pointer-events:none}
+.coupon.used .stamp{opacity:1;transform:translateY(-50%) rotate(-12deg) scale(1)}
+.coupon.used .ct{opacity:.5}
 .ph .ic{width:80px;height:80px;stroke-width:1.3;color:#fff}
 #rs b .ic{width:11px;height:11px;vertical-align:-1px}
 #snd .ic,#ed .ic{width:15px;height:15px;vertical-align:-3px}
