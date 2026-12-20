@@ -1,6 +1,6 @@
 # Birthday Project
 
-A birthday surprise web experience for **Varshuu**.
+A birthday surprise web experience. Set her name and yours in `CFG` at the top of `app.js`.
 
 ## Files
 
@@ -28,4 +28,4 @@ On HTTPS (e.g. Vercel), Chrome/Safari can install it:
 - **Android:** browser menu → Install app / Add to Home screen  
 - **iPhone:** Share → Add to Home Screen  
 
-The app name and icon letter follow `CFG.name` in `app.js` (Varshuu → “Varshuu” + **V**). It opens full screen (`standalone`).
+The app name and icon letter follow `CFG.name` in `app.js` (e.g. “Her name” → **H**). It opens full screen (`standalone`).

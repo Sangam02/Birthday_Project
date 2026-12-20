@@ -1,22 +1,9 @@
 // ===== Edit these =====
 const CFG={
-  name:'Varshuu', from:'Gum',
+  name:'Her name', from:'Your name',
   reasons:['Your laugh makes any room brighter 💗','You remember the little things 😊','You believed in me before I did 🥹','You make ordinary days feel special 😊','The world is kinder with you in it 🥹'],
   // add img:'data:image/jpeg;base64,...' to use a real photo
-  memories:[
-    {c:'Where it began',e:'sunrise',img:'images/memory-1.jpg'},
-    {c:'That cute smile',e:'smile',img:'images/memory-2.jpg'},
-    {c:'A little clip of us',e:'smile',vid:'videos/memory-1.mp4'},
-    {c:'Our storybook world',e:'heart',img:'images/memory-3.jpg'},
-    {c:'Adventures together',e:'car',img:'images/memory-4.jpg'},
-    {c:'Close to you',e:'heart',img:'images/memory-5.jpg'},
-    {c:'Another sweet moment',e:'heart',vid:'videos/memory-2.mp4'},
-    {c:'Night under the lights',e:'sunrise',img:'images/memory-6.jpg'},
-    {c:'That one road trip',e:'car',img:'images/memory-7.jpg'},
-    {c:'You in purple',e:'heart',img:'images/memory-8.jpg'},
-    {c:'Dinner for two',e:'bowl',img:'images/memory-9.jpg'},
-    {c:'Still my favourite',e:'smile',img:'images/memory-10.jpg'}
-  ],
+  memories:[{c:'Where it began',e:'sunrise'},{c:'That one road trip',e:'car'},{c:'Best food ever',e:'bowl'},{c:'Us being silly',e:'smile'},{c:'Still my favourite',e:'heart'}],
   letter:`Every year, I try to find the perfect words to express what you mean to me, and every year I realize that no words could ever be enough. So this time, I just want to speak from my heart.
 
 You are my only one, my favorite person, my greatest blessing, and the most beautiful part of my life. Out of everyone in this world, you are the one my heart searches for first, the one I want to share every little moment with, and the one I wish to hold close no matter how far apart we are.

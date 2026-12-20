@@ -1,5 +1,5 @@
 /* Birthday surprise PWA — network-first for app files so updates show up */
-const CACHE = 'birthday-shell-v9';
+const CACHE = 'birthday-shell-v11';
 const SHELL = ['./', './index.html', './styles.css', './app.js'];
 
 self.addEventListener('install', e => {
